@@ -1,0 +1,162 @@
+{
+  "_mrrel_direction": "An MRREL row (CUI1, REL, CUI2, RELA) is read as 'CUI2 RELA CUI1'. Verified on UMLS 2025AB: row C0011860|RO|C0025598|may_treat (MED-RT) = metformin may_treat type 2 diabetes; row C0011849|CHD|C0011860 = type 2 diabetes is a child of diabetes mellitus. A claim (s, r, o) is matched by rows with CUI2=s, CUI1=o and RELA in umls_rela[r].",
+  "_kg_normalisation": "KG relation labels are free text. A label is normalised by upper-casing and replacing every run of non-alphanumeric characters with '_' (e.g. 'is associated with' -> IS_ASSOCIATED_WITH). kg_forward labels support s->o edges; kg_inverse labels support o->s edges (e.g. 'metformin' <-TREATED_BY- ... is read as the inverse).",
+  "_rules": [
+    "Only the listed labels count; modal or hedged forms (CAN_LEAD_TO, MAY_LEAD_TO, INCREASES_RISK_OF) are not treated as the plain causal relation.",
+    "ASSOCIATED_WITH evidence never supports TREATS, CAUSES, INCREASES, DECREASES or IS_A (brief T2).",
+    "Stronger relations entail association: an ASSOCIATED_WITH claim may be supported by any TREATS/CAUSES/INCREASES/DECREASES evidence in either direction (listed under entailed_by).",
+    "Lifting (strict) uses exactly these sets at ancestor level, with the claim's direction."
+  ],
+  "relations": {
+    "TREATS": {
+      "umls_rela": [
+        "may_treat"
+      ],
+      "kg_forward": [
+        "TREATS",
+        "TREAT",
+        "MAY_TREAT",
+        "USED_TO_TREAT",
+        "IS_USED_TO_TREAT",
+        "TREATMENT_OF",
+        "TREATMENT_FOR",
+        "IS_TREATMENT_FOR",
+        "IS_A_TREATMENT_FOR"
+      ],
+      "kg_inverse": [
+        "TREATED_BY",
+        "IS_TREATED_BY",
+        "TREATEDBY",
+        "TREATED_WITH",
+        "IS_TREATED_WITH",
+        "MAY_BE_TREATED_BY"
+      ],
+      "symmetric": false
+    },
+    "CAUSES": {
+      "umls_rela": [
+        "cause_of",
+        "induces",
+        "causative_agent_of"
+      ],
+      "kg_forward": [
+        "CAUSES",
+        "CAUSE",
+        "LEADS_TO",
+        "LEAD_TO",
+        "RESULTS_IN",
+        "INDUCES"
+      ],
+      "kg_inverse": [
+        "CAUSED_BY",
+        "IS_CAUSED_BY",
+        "INDUCED_BY",
+        "IS_INDUCED_BY",
+        "RESULTS_FROM",
+        "IS_A_RESULT_OF"
+      ],
+      "symmetric": false
+    },
+    "INCREASES": {
+      "umls_rela": [
+        "positively_regulates"
+      ],
+      "kg_forward": [
+        "INCREASES",
+        "INCREASE",
+        "ELEVATES",
+        "RAISES",
+        "UPREGULATES"
+      ],
+      "kg_inverse": [
+        "INCREASED_BY",
+        "IS_INCREASED_BY",
+        "ELEVATED_BY"
+      ],
+      "symmetric": false
+    },
+    "DECREASES": {
+      "umls_rela": [
+        "negatively_regulates"
+      ],
+      "kg_forward": [
+        "DECREASES",
+        "DECREASE",
+        "REDUCES",
+        "REDUCE",
+        "LOWERS",
+        "LOWER",
+        "DOWNREGULATES"
+      ],
+      "kg_inverse": [
+        "DECREASED_BY",
+        "IS_DECREASED_BY",
+        "REDUCED_BY",
+        "IS_REDUCED_BY",
+        "LOWERED_BY"
+      ],
+      "symmetric": false
+    },
+    "IS_A": {
+      "umls_rela": [
+        "isa"
+      ],
+      "kg_forward": [
+        "IS_A",
+        "ISA",
+        "IS_A_TYPE_OF",
+        "TYPE_OF",
+        "IS_A_SUBTYPE_OF",
+        "SUBTYPE_OF",
+        "IS_A_FORM_OF",
+        "IS_A_KIND_OF",
+        "KIND_OF"
+      ],
+      "kg_inverse": [],
+      "symmetric": false
+    },
+    "ASSOCIATED_WITH": {
+      "umls_rela": [
+        "associated_with",
+        "clinically_associated_with",
+        "may_be_associated_disease_of_disease",
+        "disease_may_have_associated_disease",
+        "is_associated_disease_of",
+        "disease_has_associated_disease",
+        "gene_associated_with_disease",
+        "disease_has_associated_gene",
+        "risk_factor_of",
+        "has_risk_factor"
+      ],
+      "kg_forward": [
+        "ASSOCIATED_WITH",
+        "IS_ASSOCIATED_WITH",
+        "ARE_ASSOCIATED_WITH",
+        "ASSOCIATED",
+        "RELATED_TO",
+        "IS_RELATED_TO",
+        "LINKED_TO",
+        "IS_LINKED_TO",
+        "CORRELATED_WITH",
+        "IS_CORRELATED_WITH"
+      ],
+      "kg_inverse": [],
+      "symmetric": true,
+      "entailed_by": [
+        "TREATS",
+        "CAUSES",
+        "INCREASES",
+        "DECREASES"
+      ]
+    }
+  },
+  "negation_inverse_pairs": {
+    "pairs": []
+  },
+  "type_constraints": {
+    "TREATS": {
+      "sn_relation": "treats",
+      "sn_relation_ui": "T154"
+    }
+  }
+}
